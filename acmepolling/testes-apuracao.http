@@ -1,0 +1,32 @@
+### Scripts de teste dos endpoints de apuracao (#5 a #8)
+### Pre-requisito: microsservico de localidade rodando em :8000 e backend em :8080
+### Use a extensao REST Client do VS Code ou o cliente HTTP do IntelliJ.
+
+@base = http://localhost:8080/acmepolling/apuracao
+
+### #5 Eleito nacional -> esperado: 23 Presidente 23 (Partido 23), 2 votos
+GET {{base}}/consultaeleito?cep=00000-00
+
+### #5 Eleito RS (empate 1x1 -> vence 123, ultimo voto mais cedo)
+GET {{base}}/consultaeleito?cep=11111-11
+
+### #5 Eleito SP -> 1212 (2323 e INELEGIVEL)
+GET {{base}}/consultaeleito?cep=22222-22
+
+### #5 Localidade sem votos -> 404
+GET {{base}}/consultaeleito?cep=33333-33
+
+### #5 CEP inexistente -> 404
+GET {{base}}/consultaeleito?cep=99999-99
+
+### #6 Votacao RS -> 123: 1 valido / 2 invalidos ; 234: 1 valido / 0 invalidos
+GET {{base}}/consultalocalidade?cep=11111-11
+
+### #6 Votacao SP -> 1212: 2/0 ; 2323: 0/2
+GET {{base}}/consultalocalidade?cep=22222-22
+
+### #7 Partido com mais votos validos -> Partido 12, 4 votos
+GET {{base}}/consultapartidomaisvotos
+
+### #8 Partido com mais eleitos -> Partido 12 com [123, 1212]
+GET {{base}}/consultapartidomaiseleitos
